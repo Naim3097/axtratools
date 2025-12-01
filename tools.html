@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Free Business Tools - Axtra</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    <style>
+        .tools-hero {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 60px 0;
+        }
+
+        .tools-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tools-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tools-hero p {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .tools-categories {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-pill {
+            padding: 8px 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--color-background);
+        }
+
+        .category-pill:hover,
+        .category-pill.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            padding: 60px 0;
+        }
+
+        .tool-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tool-card:hover {
+            border-color: var(--color-border-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .tool-card.coming-soon {
+            opacity: 0.6;
+        }
+
+        .tool-card.coming-soon::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            background: var(--color-gray-200);
+            color: var(--color-text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 12px;
+        }
+
+        .tool-card.available::after {
+            content: 'Available';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            background: var(--color-success);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 12px;
+        }
+
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .tool-description {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tool-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .tool-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-divider {
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .section-divider h2 {
+            font-size: 1.875rem;
+            margin-bottom: 12px;
+        }
+
+        .section-divider p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .stats-banner {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            padding: 0;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .tools-hero h1 {
+                font-size: 2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .stats-banner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/LOGO 3.png" alt="Axtra">
+                </a>
+            </div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Services</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="tools.html" class="active">Tools</a></li>
+                <li><a href="account/my-library.html">Library</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="tools-hero">
+        <div class="container">
+            <div class="tools-hero-content">
+                <h1>Free Business Tools & Resources</h1>
+                <p>
+                    Professional calculators, templates, and downloadable resources to help you grow your business. 
+                    All tools are free and designed specifically for digital marketers and entrepreneurs.
+                </p>
+                
+                <!-- Category Filter Pills -->
+                <div class="tools-categories">
+                    <button class="category-pill active" data-category="all">All Tools</button>
+                    <button class="category-pill" data-category="payment">Payment & E-commerce</button>
+                    <button class="category-pill" data-category="marketing">Marketing & Growth</button>
+                    <button class="category-pill" data-category="business">Business Templates</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <div class="container">
+        <div class="stats-banner">
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Free Tools</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free Forever</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Registration Required</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Unlimited Usage</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment & E-commerce Tools -->
+    <main class="container">
+        <section class="section-divider">
+            <h2>Payment & E-commerce Tools</h2>
+            <p>Compare gateways, calculate fees, and ensure compliance for your online business</p>
+        </section>
+
+        <div class="tools-grid" data-category="payment">
+            <!-- Gateway Comparison Tool -->
+            <div class="tool-card available">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-bar-chart"></use></svg>
+                </div>
+                <h3 class="tool-title">Gateway Comparison Tool</h3>
+                <p class="tool-description">
+                    Compare features, fees, and integration complexity of Malaysian payment gateways side-by-side. 
+                    Make informed decisions for your e-commerce setup.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-zap"></use></svg>
+                        Interactive
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-clock"></use></svg>
+                        5 min
+                    </span>
+                </div>
+                <a href="tools/gateway-comparison.html" class="btn btn-primary btn-full">Launch Tool</a>
+            </div>
+
+            <!-- Fee Calculator -->
+            <div class="tool-card available">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-dollar"></use></svg>
+                </div>
+                <h3 class="tool-title">Payment Fee Calculator</h3>
+                <p class="tool-description">
+                    Estimate your monthly payment gateway costs based on transaction volume and average order value. 
+                    Compare different pricing tiers instantly.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-zap"></use></svg>
+                        Calculator
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-clock"></use></svg>
+                        2 min
+                    </span>
+                </div>
+                <a href="tools/fee-calculator.html" class="btn btn-primary btn-full">Launch Calculator</a>
+            </div>
+
+            <!-- Integration Checklist -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-check-circle"></use></svg>
+                </div>
+                <h3 class="tool-title">Integration Checklist</h3>
+                <p class="tool-description">
+                    Downloadable PDF checklist for payment gateway integration projects with timeline and milestones. 
+                    Never miss a critical step.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        PDF Download
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Template
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- PCI-DSS Compliance Guide -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-lock"></use></svg>
+                </div>
+                <h3 class="tool-title">PCI-DSS Compliance Guide</h3>
+                <p class="tool-description">
+                    Step-by-step guide to PCI-DSS compliance for Malaysian merchants with self-assessment questionnaire. 
+                    Stay secure and compliant.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        PDF Guide
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Checklist
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+        </div>
+
+        <!-- Marketing & Growth Tools -->
+        <section class="section-divider">
+            <h2>Marketing & Growth Tools</h2>
+            <p>Calculate ROI, test campaigns, and optimize your marketing performance</p>
+        </section>
+
+        <div class="tools-grid" data-category="marketing">
+            <!-- Marketing ROI Calculator -->
+            <div class="tool-card available">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-trending-up"></use></svg>
+                </div>
+                <h3 class="tool-title">Marketing ROI Calculator</h3>
+                <p class="tool-description">
+                    Calculate return on investment for Facebook Ads, Google Ads, and other marketing channels. 
+                    Visualize your campaign performance instantly.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-zap"></use></svg>
+                        Calculator
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-clock"></use></svg>
+                        3 min
+                    </span>
+                </div>
+                <a href="tools/roi-calculator.html" class="btn btn-primary btn-full">Launch Calculator</a>
+            </div>
+
+            <!-- A/B Testing Calculator -->
+            <div class="tool-card available">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-activity"></use></svg>
+                </div>
+                <h3 class="tool-title">A/B Testing Calculator</h3>
+                <p class="tool-description">
+                    Determine if your test results are statistically significant and when to declare a winner. 
+                    Make data-driven decisions with confidence.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-zap"></use></svg>
+                        Statistical
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-clock"></use></svg>
+                        2 min
+                    </span>
+                </div>
+                <a href="tools/ab-testing-calculator.html" class="btn btn-primary btn-full">Launch Calculator</a>
+            </div>
+
+            <!-- Email Subject Line Tester -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-mail"></use></svg>
+                </div>
+                <h3 class="tool-title">Email Subject Line Tester</h3>
+                <p class="tool-description">
+                    Analyze email subject lines for open rate potential using proven copywriting frameworks. 
+                    Improve your email marketing performance.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-zap"></use></svg>
+                        AI-Powered
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-clock"></use></svg>
+                        1 min
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Landing Page Checklist -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-monitor"></use></svg>
+                </div>
+                <h3 class="tool-title">Landing Page Checklist</h3>
+                <p class="tool-description">
+                    50-point checklist to ensure your landing pages are optimized for maximum conversions. 
+                    Perfect for marketers and designers.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        PDF Download
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-check-circle"></use></svg>
+                        50 Points
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Customer Persona Template -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-users"></use></svg>
+                </div>
+                <h3 class="tool-title">Customer Persona Template</h3>
+                <p class="tool-description">
+                    Downloadable template to create detailed buyer personas for your marketing campaigns. 
+                    Understand your audience deeply.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Template
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Editable
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Social Media Calendar -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-calendar"></use></svg>
+                </div>
+                <h3 class="tool-title">Social Media Content Calendar</h3>
+                <p class="tool-description">
+                    Monthly content planning template with post ideas for Facebook, Instagram, and LinkedIn. 
+                    Never run out of content ideas.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Excel Template
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-calendar"></use></svg>
+                        Monthly
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+        </div>
+
+        <!-- Business Templates -->
+        <section class="section-divider">
+            <h2>Business Templates</h2>
+            <p>Professional templates for planning, proposals, and business operations</p>
+        </section>
+
+        <div class="tools-grid" data-category="business">
+            <!-- Business Plan Template -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-briefcase"></use></svg>
+                </div>
+                <h3 class="tool-title">Business Plan Template</h3>
+                <p class="tool-description">
+                    Comprehensive business plan template for Malaysian startups and SMEs. 
+                    Includes executive summary, market analysis, and financial projections.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Template
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Editable
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Financial Projection Spreadsheet -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-pie-chart"></use></svg>
+                </div>
+                <h3 class="tool-title">Financial Projection Spreadsheet</h3>
+                <p class="tool-description">
+                    Excel template for 3-year financial projections including revenue, costs, and cash flow. 
+                    Perfect for investor presentations.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Excel File
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-calculator"></use></svg>
+                        Auto-Calculate
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Proposal Template -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-file-text"></use></svg>
+                </div>
+                <h3 class="tool-title">Proposal Template</h3>
+                <p class="tool-description">
+                    Professional proposal template for service-based businesses to win more clients. 
+                    Includes pricing tables and terms & conditions.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Template
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Customizable
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+
+            <!-- Contract Template Pack -->
+            <div class="tool-card coming-soon">
+                <div class="tool-icon">
+                    <svg class="icon icon-md" style="stroke: var(--color-text-primary);"><use href="#icon-lock"></use></svg>
+                </div>
+                <h3 class="tool-title">Contract Template Pack</h3>
+                <p class="tool-description">
+                    Service agreements, NDA, and terms & conditions templates for Malaysian businesses. 
+                    Protect your business legally.
+                </p>
+                <div class="tool-meta">
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-download"></use></svg>
+                        Pack (5 files)
+                    </span>
+                    <span class="tool-meta-item">
+                        <svg class="icon icon-xs" style="stroke: currentColor;"><use href="#icon-file-text"></use></svg>
+                        Legal Templates
+                    </span>
+                </div>
+                <button class="btn btn-secondary btn-full" disabled>Coming Soon</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer CTA -->
+    <section class="container" style="margin: 80px auto; text-align: center;">
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 48px 32px;">
+            <h2 style="font-size: 1.875rem; margin-bottom: 16px;">Need a Custom Tool?</h2>
+            <p style="font-size: 1.125rem; color: var(--color-text-secondary); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Have an idea for a tool that would help your business? We're always looking to expand our free toolkit.
+            </p>
+            <a href="#" class="btn btn-primary btn-lg">Suggest a Tool</a>
+        </div>
+    </section>
+
+    <!-- Icon Sprite -->
+    <div style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg">
+            <symbol id="icon-bar-chart" viewBox="0 0 24 24">
+                <line x1="12" y1="20" x2="12" y2="10"></line>
+                <line x1="18" y1="20" x2="18" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="16"></line>
+            </symbol>
+            <symbol id="icon-dollar" viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </symbol>
+            <symbol id="icon-check-circle" viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </symbol>
+            <symbol id="icon-lock" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </symbol>
+            <symbol id="icon-trending-up" viewBox="0 0 24 24">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+            </symbol>
+            <symbol id="icon-activity" viewBox="0 0 24 24">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </symbol>
+            <symbol id="icon-monitor" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </symbol>
+            <symbol id="icon-users" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </symbol>
+            <symbol id="icon-calendar" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </symbol>
+            <symbol id="icon-briefcase" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </symbol>
+            <symbol id="icon-pie-chart" viewBox="0 0 24 24">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+            </symbol>
+            <symbol id="icon-file-text" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </symbol>
+            <symbol id="icon-zap" viewBox="0 0 24 24">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </symbol>
+            <symbol id="icon-clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </symbol>
+            <symbol id="icon-download" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </symbol>
+        </svg>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="nav-logo" style="margin-bottom: 16px;">
+                        <a href="index.html">
+                            <img src="assets/LOGO 1.png" alt="Axtra">
+                        </a>
+                    </div>
+                    <p>Professional digital marketing and design learning platform. 100% free access to all resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <a href="index.html">Services</a>
+                    <a href="browse.html">Browse Modules</a>
+                    <a href="tools.html">Tools</a>
+                    <a href="account/my-library.html">My Library</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <a href="account/login.html">Sign In</a>
+                    <a href="account/register.html">Create Account</a>
+                    <a href="account/progress.html">My Progress</a>
+                    <a href="account/profile.html">Profile</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Axtra. All resources are free to access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/tools-filter.js"></script>
+</body>
+</html>
+

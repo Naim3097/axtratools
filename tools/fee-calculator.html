@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Fee Calculator - Free Tool - Axtra</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .tool-page {
+            padding: 60px 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tool-header p {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .tool-panel {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .tool-panel h2 {
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .form-hint {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background: var(--color-background);
+            cursor: pointer;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .result-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .result-subtext {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        .breakdown-table {
+            width: 100%;
+            margin-top: 24px;
+            border-collapse: collapse;
+        }
+
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .breakdown-table th {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .breakdown-table td {
+            font-size: 0.9375rem;
+            color: var(--color-text-primary);
+        }
+
+        .breakdown-table tr:last-child td {
+            border-bottom: none;
+            font-weight: 600;
+        }
+
+        .gateway-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gateway-option:hover {
+            border-color: var(--color-border-dark);
+            background: var(--color-surface);
+        }
+
+        .gateway-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        .gateway-info {
+            flex: 1;
+        }
+
+        .gateway-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .gateway-rate {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .info-box {
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-accent);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-top: 24px;
+        }
+
+        .info-box h3 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .tool-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><img src="../assets/LOGO 3.png" alt="Axtra"></a></div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="../index.html">Services</a></li>
+                <li><a href="../browse.html">Browse</a></li>
+                <li><a href="../tools.html">Tools</a></li>
+                <li><a href="../account/my-library.html">Library</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <!-- Header -->
+        <div class="tool-header">
+            <h1>Payment Fee Calculator</h1>
+            <p>
+                Estimate your monthly payment gateway costs based on transaction volume and average order value. 
+                Compare different gateways and make informed decisions for your business.
+            </p>
+        </div>
+
+        <!-- Calculator Layout -->
+        <div class="tool-layout">
+            <!-- Input Panel -->
+            <div class="tool-panel">
+                <h2>Calculator Inputs</h2>
+
+                <div class="form-group">
+                    <label class="form-label" for="monthlyTransactions">Monthly Transactions</label>
+                    <input type="number" id="monthlyTransactions" class="form-input" value="500" min="1" step="1">
+                    <div class="form-hint">Number of transactions per month</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="averageOrderValue">Average Order Value (RM)</label>
+                    <input type="number" id="averageOrderValue" class="form-input" value="150" min="1" step="0.01">
+                    <div class="form-hint">Average transaction amount in Ringgit Malaysia</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Select Payment Gateway</label>
+                    
+                    <label class="gateway-option">
+                        <input type="radio" name="gateway" value="ipay88" checked>
+                        <div class="gateway-info">
+                            <div class="gateway-name">iPay88</div>
+                            <div class="gateway-rate">2.8% + RM 0.50 per transaction</div>
+                        </div>
+                    </label>
+
+                    <label class="gateway-option">
+                        <input type="radio" name="gateway" value="revenue-monster">
+                        <div class="gateway-info">
+                            <div class="gateway-name">Revenue Monster</div>
+                            <div class="gateway-rate">2.5% + RM 0.30 per transaction</div>
+                        </div>
+                    </label>
+
+                    <label class="gateway-option">
+                        <input type="radio" name="gateway" value="senangpay">
+                        <div class="gateway-info">
+                            <div class="gateway-name">SenangPay</div>
+                            <div class="gateway-rate">2.9% + RM 0.00 per transaction</div>
+                        </div>
+                    </label>
+
+                    <label class="gateway-option">
+                        <input type="radio" name="gateway" value="stripe">
+                        <div class="gateway-info">
+                            <div class="gateway-name">Stripe</div>
+                            <div class="gateway-rate">3.2% + RM 1.50 per transaction</div>
+                        </div>
+                    </label>
+
+                    <label class="gateway-option">
+                        <input type="radio" name="gateway" value="custom">
+                        <div class="gateway-info">
+                            <div class="gateway-name">Custom Gateway</div>
+                            <div class="gateway-rate">Enter your own rates</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div id="customRatesSection" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label" for="customPercentage">Transaction Fee (%)</label>
+                        <input type="number" id="customPercentage" class="form-input" value="2.5" min="0" max="100" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="customFixed">Fixed Fee (RM)</label>
+                        <input type="number" id="customFixed" class="form-input" value="0.50" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 Pro Tip</h3>
+                    <p>Fees can vary based on your monthly volume. Contact gateway providers for custom rates if you process over RM 100,000/month.</p>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="tool-panel">
+                <h2>Cost Breakdown</h2>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-label">Monthly Revenue</div>
+                        <div class="result-value" id="monthlyRevenue">RM 0</div>
+                        <div class="result-subtext">Total transaction value</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Total Fees</div>
+                        <div class="result-value" id="totalFees">RM 0</div>
+                        <div class="result-subtext">Gateway processing fees</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Effective Rate</div>
+                        <div class="result-value" id="effectiveRate">0%</div>
+                        <div class="result-subtext">Percentage of revenue</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Net Revenue</div>
+                        <div class="result-value" id="netRevenue">RM 0</div>
+                        <div class="result-subtext">After gateway fees</div>
+                    </div>
+                </div>
+
+                <table class="breakdown-table">
+                    <thead>
+                        <tr>
+                            <th>Fee Component</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Percentage Fee (<span id="percentageRateDisplay">0%</span>)</td>
+                            <td id="percentageFeeAmount">RM 0</td>
+                        </tr>
+                        <tr>
+                            <td>Fixed Fee (<span id="fixedFeeDisplay">RM 0</span> × <span id="transactionCount">0</span>)</td>
+                            <td id="fixedFeeAmount">RM 0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Monthly Fees</strong></td>
+                            <td><strong id="totalFeesBreakdown">RM 0</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box" style="margin-top: 32px;">
+                    <h3>📊 Annual Projection</h3>
+                    <p id="annualProjection">Processing approximately 0 transactions annually with estimated fees of RM 0.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center;">
+            <a href="../tools.html" class="btn btn-secondary">← Back to All Tools</a>
+        </div>
+    </main>
+
+    <script>
+        // Payment Fee Calculator Logic
+        (function() {
+            'use strict';
+
+            // Gateway configurations
+            const gateways = {
+                'ipay88': { percentage: 2.8, fixed: 0.50, name: 'iPay88' },
+                'revenue-monster': { percentage: 2.5, fixed: 0.30, name: 'Revenue Monster' },
+                'senangpay': { percentage: 2.9, fixed: 0.00, name: 'SenangPay' },
+                'stripe': { percentage: 3.2, fixed: 1.50, name: 'Stripe' },
+                'custom': { percentage: 2.5, fixed: 0.50, name: 'Custom' }
+            };
+
+            let currentGateway = 'ipay88';
+
+            function calculate() {
+                const transactions = parseInt(document.getElementById('monthlyTransactions').value) || 0;
+                const orderValue = parseFloat(document.getElementById('averageOrderValue').value) || 0;
+                
+                let gateway = gateways[currentGateway];
+                
+                // Use custom rates if custom is selected
+                if (currentGateway === 'custom') {
+                    gateway = {
+                        percentage: parseFloat(document.getElementById('customPercentage').value) || 0,
+                        fixed: parseFloat(document.getElementById('customFixed').value) || 0,
+                        name: 'Custom'
+                    };
+                }
+
+                // Calculations
+                const monthlyRevenue = transactions * orderValue;
+                const percentageFee = monthlyRevenue * (gateway.percentage / 100);
+                const fixedFee = transactions * gateway.fixed;
+                const totalFees = percentageFee + fixedFee;
+                const netRevenue = monthlyRevenue - totalFees;
+                const effectiveRate = monthlyRevenue > 0 ? (totalFees / monthlyRevenue) * 100 : 0;
+
+                // Annual projections
+                const annualTransactions = transactions * 12;
+                const annualFees = totalFees * 12;
+
+                // Update UI
+                document.getElementById('monthlyRevenue').textContent = formatCurrency(monthlyRevenue);
+                document.getElementById('totalFees').textContent = formatCurrency(totalFees);
+                document.getElementById('effectiveRate').textContent = effectiveRate.toFixed(2) + '%';
+                document.getElementById('netRevenue').textContent = formatCurrency(netRevenue);
+
+                document.getElementById('percentageRateDisplay').textContent = gateway.percentage + '%';
+                document.getElementById('fixedFeeDisplay').textContent = 'RM ' + gateway.fixed.toFixed(2);
+                document.getElementById('transactionCount').textContent = transactions;
+                document.getElementById('percentageFeeAmount').textContent = formatCurrency(percentageFee);
+                document.getElementById('fixedFeeAmount').textContent = formatCurrency(fixedFee);
+                document.getElementById('totalFeesBreakdown').textContent = formatCurrency(totalFees);
+
+                document.getElementById('annualProjection').textContent = 
+                    `Processing approximately ${annualTransactions.toLocaleString()} transactions annually with estimated fees of ${formatCurrency(annualFees)}.`;
+            }
+
+            function formatCurrency(amount) {
+                return 'RM ' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+
+            function init() {
+                // Input listeners
+                document.getElementById('monthlyTransactions').addEventListener('input', calculate);
+                document.getElementById('averageOrderValue').addEventListener('input', calculate);
+                document.getElementById('customPercentage').addEventListener('input', calculate);
+                document.getElementById('customFixed').addEventListener('input', calculate);
+
+                // Gateway selection
+                document.querySelectorAll('input[name="gateway"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        currentGateway = e.target.value;
+                        
+                        // Show/hide custom rates section
+                        const customSection = document.getElementById('customRatesSection');
+                        if (currentGateway === 'custom') {
+                            customSection.style.display = 'block';
+                        } else {
+                            customSection.style.display = 'none';
+                        }
+                        
+                        calculate();
+                    });
+                });
+
+                // Initial calculation
+                calculate();
+
+                // Track usage
+                const events = JSON.parse(localStorage.getItem('userEvents') || '[]');
+                events.push({
+                    event: 'tool_used',
+                    data: { tool: 'fee-calculator' },
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('userEvents', JSON.stringify(events));
+            }
+
+            // Initialize on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A/B Testing Calculator - Free Tool - Axtra</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .tool-page {
+            padding: 60px 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tool-header p {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .tool-panel {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .tool-panel h2 {
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .variant-section {
+            margin-bottom: 32px;
+        }
+
+        .variant-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .variant-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--color-text-primary);
+            color: var(--color-background);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .variant-badge.variant-b {
+            background: var(--color-accent);
+        }
+
+        .variant-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .form-hint {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .confidence-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .confidence-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background: var(--color-background);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .confidence-btn:hover {
+            border-color: var(--color-border-dark);
+            background: var(--color-surface);
+        }
+
+        .confidence-btn.active {
+            background: var(--color-text-primary);
+            color: var(--color-background);
+            border-color: var(--color-text-primary);
+        }
+
+        .result-hero {
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-hero.significant {
+            background: var(--color-success-bg);
+            border-color: var(--color-success);
+        }
+
+        .result-hero.not-significant {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+        }
+
+        .result-status {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-hero.significant .result-status {
+            color: var(--color-success);
+        }
+
+        .result-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .result-subtitle {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .winner-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: var(--color-text-primary);
+            color: var(--color-background);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .winner-badge.variant-b {
+            background: var(--color-accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin-top: 24px;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .comparison-table th {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td {
+            font-size: 0.9375rem;
+            color: var(--color-text-primary);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table .winning-row {
+            background: var(--color-surface);
+            font-weight: 600;
+        }
+
+        .lift-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .lift-indicator.positive {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .lift-indicator.negative {
+            background: #fff5f5;
+            color: #d63031;
+        }
+
+        .info-box {
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-accent);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-top: 24px;
+        }
+
+        .info-box h3 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0 0;
+        }
+
+        .info-box li {
+            padding: 6px 0;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-box li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .tool-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><img src="../assets/LOGO 3.png" alt="Axtra"></a></div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="../index.html">Services</a></li>
+                <li><a href="../browse.html">Browse</a></li>
+                <li><a href="../tools.html">Tools</a></li>
+                <li><a href="../account/my-library.html">Library</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <!-- Header -->
+        <div class="tool-header">
+            <h1>A/B Testing Calculator</h1>
+            <p>
+                Determine if your A/B test results are statistically significant. 
+                Calculate confidence levels and make data-driven decisions with certainty.
+            </p>
+        </div>
+
+        <!-- Calculator Layout -->
+        <div class="tool-layout">
+            <!-- Input Panel -->
+            <div class="tool-panel">
+                <h2>Test Data</h2>
+
+                <!-- Variant A -->
+                <div class="variant-section">
+                    <div class="variant-header">
+                        <div class="variant-badge">A</div>
+                        <div class="variant-title">Control (Original)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label class="form-label" for="visitorsA">Visitors</label>
+                            <input type="number" id="visitorsA" class="form-input" value="10000" min="0" step="1">
+                            <div class="form-hint">Total visitors</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="conversionsA">Conversions</label>
+                            <input type="number" id="conversionsA" class="form-input" value="500" min="0" step="1">
+                            <div class="form-hint">Successful conversions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variant B -->
+                <div class="variant-section">
+                    <div class="variant-header">
+                        <div class="variant-badge variant-b">B</div>
+                        <div class="variant-title">Variant (Test)</div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label class="form-label" for="visitorsB">Visitors</label>
+                            <input type="number" id="visitorsB" class="form-input" value="10000" min="0" step="1">
+                            <div class="form-hint">Total visitors</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="conversionsB">Conversions</label>
+                            <input type="number" id="conversionsB" class="form-input" value="580" min="0" step="1">
+                            <div class="form-hint">Successful conversions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confidence Level -->
+                <div class="form-group">
+                    <label class="form-label">Confidence Level</label>
+                    <div class="confidence-options">
+                        <button class="confidence-btn" data-confidence="90">90%</button>
+                        <button class="confidence-btn active" data-confidence="95">95%</button>
+                        <button class="confidence-btn" data-confidence="99">99%</button>
+                    </div>
+                    <div class="form-hint" style="margin-top: 12px;">95% is industry standard</div>
+                </div>
+
+                <div class="info-box">
+                    <h3>📊 Understanding Results</h3>
+                    <ul>
+                        <li><strong>Statistically Significant:</strong> You can confidently declare a winner</li>
+                        <li><strong>Not Significant:</strong> Keep testing or increase sample size</li>
+                        <li><strong>Confidence Level:</strong> How certain you are about the results</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="tool-panel">
+                <h2>Test Results</h2>
+
+                <!-- Hero Result -->
+                <div class="result-hero" id="resultHero">
+                    <div class="result-status" id="resultStatus">Calculating...</div>
+                    <div class="result-title" id="resultTitle">Enter Test Data</div>
+                    <div class="result-subtitle" id="resultSubtitle">Fill in your A/B test metrics to see results</div>
+                    <div id="winnerBadge"></div>
+                </div>
+
+                <!-- Key Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Improvement</div>
+                        <div class="stat-value" id="improvement">0%</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">Confidence</div>
+                        <div class="stat-value" id="confidence">0%</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">P-Value</div>
+                        <div class="stat-value" id="pValue">0.000</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">Sample Size</div>
+                        <div class="stat-value" id="sampleSize">0</div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Variant</th>
+                            <th>Conv. Rate</th>
+                            <th>Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="rowA">
+                            <td><strong>A (Control)</strong></td>
+                            <td id="rateA">0%</td>
+                            <td>-</td>
+                        </tr>
+                        <tr id="rowB">
+                            <td><strong>B (Variant)</strong></td>
+                            <td id="rateB">0%</td>
+                            <td id="liftB">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Recommendations -->
+                <div class="info-box" style="margin-top: 32px; border-left-color: var(--color-success);" id="recommendations">
+                    <h3>💡 Recommendation</h3>
+                    <p id="recommendationText">Enter your test data to see personalized recommendations.</p>
+                </div>
+
+                <!-- Explanation -->
+                <div class="info-box" style="margin-top: 16px;">
+                    <h3>📖 How to Interpret</h3>
+                    <p>
+                        <strong>Statistically significant results</strong> mean the difference between variants 
+                        is unlikely to be due to chance. With 95% confidence, there's only a 5% chance the 
+                        results are random. P-value below 0.05 indicates significance.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center;">
+            <a href="../tools.html" class="btn btn-secondary">← Back to All Tools</a>
+        </div>
+    </main>
+
+    <script>
+        // A/B Testing Calculator Logic
+        (function() {
+            'use strict';
+
+            let confidenceLevel = 95;
+
+            // Z-scores for confidence levels
+            const zScores = {
+                90: 1.645,
+                95: 1.96,
+                99: 2.576
+            };
+
+            function calculate() {
+                const visitorsA = parseInt(document.getElementById('visitorsA').value) || 0;
+                const conversionsA = parseInt(document.getElementById('conversionsA').value) || 0;
+                const visitorsB = parseInt(document.getElementById('visitorsB').value) || 0;
+                const conversionsB = parseInt(document.getElementById('conversionsB').value) || 0;
+
+                if (visitorsA === 0 || visitorsB === 0) {
+                    resetResults();
+                    return;
+                }
+
+                // Calculate conversion rates
+                const rateA = conversionsA / visitorsA;
+                const rateB = conversionsB / visitorsB;
+
+                // Calculate pooled probability
+                const pooledProb = (conversionsA + conversionsB) / (visitorsA + visitorsB);
+
+                // Calculate standard error
+                const standardError = Math.sqrt(pooledProb * (1 - pooledProb) * (1/visitorsA + 1/visitorsB));
+
+                // Calculate Z-score
+                const zScore = (rateB - rateA) / standardError;
+
+                // Calculate p-value (two-tailed test)
+                const pValue = 2 * (1 - normalCDF(Math.abs(zScore)));
+
+                // Determine if significant
+                const criticalZ = zScores[confidenceLevel];
+                const isSignificant = Math.abs(zScore) >= criticalZ;
+
+                // Calculate improvement
+                const improvement = rateA > 0 ? ((rateB - rateA) / rateA) * 100 : 0;
+
+                // Calculate confidence percentage
+                const confidencePercentage = (1 - pValue) * 100;
+
+                // Update UI
+                updateResults(isSignificant, rateA, rateB, improvement, confidencePercentage, pValue, visitorsA + visitorsB);
+            }
+
+            function normalCDF(x) {
+                // Approximation of cumulative distribution function for standard normal
+                const t = 1 / (1 + 0.2316419 * Math.abs(x));
+                const d = 0.3989423 * Math.exp(-x * x / 2);
+                const prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+                return x > 0 ? 1 - prob : prob;
+            }
+
+            function updateResults(isSignificant, rateA, rateB, improvement, confidencePercentage, pValue, totalSample) {
+                const resultHero = document.getElementById('resultHero');
+                const resultStatus = document.getElementById('resultStatus');
+                const resultTitle = document.getElementById('resultTitle');
+                const resultSubtitle = document.getElementById('resultSubtitle');
+                const winnerBadge = document.getElementById('winnerBadge');
+
+                // Update hero section
+                if (isSignificant) {
+                    resultHero.className = 'result-hero significant';
+                    resultStatus.textContent = 'Statistically Significant';
+                    
+                    const winner = rateB > rateA ? 'B' : 'A';
+                    resultTitle.textContent = `Variant ${winner} Wins!`;
+                    resultSubtitle.textContent = `With ${confidenceLevel}% confidence`;
+                    
+                    winnerBadge.innerHTML = `<div class="winner-badge ${winner === 'B' ? 'variant-b' : ''}">Winner: Variant ${winner}</div>`;
+                } else {
+                    resultHero.className = 'result-hero not-significant';
+                    resultStatus.textContent = 'Not Statistically Significant';
+                    resultTitle.textContent = 'Continue Testing';
+                    resultSubtitle.textContent = 'Need more data to declare a winner';
+                    winnerBadge.innerHTML = '';
+                }
+
+                // Update stats
+                document.getElementById('improvement').textContent = (improvement >= 0 ? '+' : '') + improvement.toFixed(2) + '%';
+                document.getElementById('confidence').textContent = confidencePercentage.toFixed(2) + '%';
+                document.getElementById('pValue').textContent = pValue.toFixed(4);
+                document.getElementById('sampleSize').textContent = totalSample.toLocaleString();
+
+                // Update conversion rates
+                document.getElementById('rateA').textContent = (rateA * 100).toFixed(2) + '%';
+                document.getElementById('rateB').textContent = (rateB * 100).toFixed(2) + '%';
+
+                // Update lift
+                const liftHTML = improvement !== 0 
+                    ? `<span class="lift-indicator ${improvement > 0 ? 'positive' : 'negative'}">${improvement >= 0 ? '↑' : '↓'} ${Math.abs(improvement).toFixed(2)}%</span>`
+                    : '-';
+                document.getElementById('liftB').innerHTML = liftHTML;
+
+                // Highlight winning row
+                const rowA = document.getElementById('rowA');
+                const rowB = document.getElementById('rowB');
+                rowA.className = '';
+                rowB.className = '';
+                if (isSignificant) {
+                    if (rateB > rateA) {
+                        rowB.className = 'winning-row';
+                    } else {
+                        rowA.className = 'winning-row';
+                    }
+                }
+
+                // Update recommendations
+                updateRecommendations(isSignificant, improvement, totalSample, pValue);
+            }
+
+            function updateRecommendations(isSignificant, improvement, totalSample, pValue) {
+                const recommendationText = document.getElementById('recommendationText');
+                
+                if (isSignificant) {
+                    if (improvement > 0) {
+                        recommendationText.textContent = `Excellent! Variant B shows a ${improvement.toFixed(2)}% improvement. Roll out variant B to all users to maximize conversions.`;
+                    } else {
+                        recommendationText.textContent = `Results are significant but variant B performs worse. Stick with variant A (control) and try a different test.`;
+                    }
+                } else {
+                    if (totalSample < 1000) {
+                        recommendationText.textContent = `Sample size is too small (${totalSample}). Continue running the test until you reach at least 1,000 visitors per variant for reliable results.`;
+                    } else if (pValue < 0.10) {
+                        recommendationText.textContent = `You're close! P-value is ${pValue.toFixed(4)}. Continue testing to reach statistical significance. You likely need 20-30% more data.`;
+                    } else {
+                        recommendationText.textContent = `Results are not significant. Either continue testing for more data, or the variants may be too similar to show a clear winner. Consider testing more dramatic changes.`;
+                    }
+                }
+            }
+
+            function resetResults() {
+                document.getElementById('resultHero').className = 'result-hero';
+                document.getElementById('resultStatus').textContent = 'Calculating...';
+                document.getElementById('resultTitle').textContent = 'Enter Test Data';
+                document.getElementById('resultSubtitle').textContent = 'Fill in your A/B test metrics to see results';
+                document.getElementById('winnerBadge').innerHTML = '';
+                
+                document.getElementById('improvement').textContent = '0%';
+                document.getElementById('confidence').textContent = '0%';
+                document.getElementById('pValue').textContent = '0.000';
+                document.getElementById('sampleSize').textContent = '0';
+                
+                document.getElementById('rateA').textContent = '0%';
+                document.getElementById('rateB').textContent = '0%';
+                document.getElementById('liftB').innerHTML = '-';
+                
+                document.getElementById('rowA').className = '';
+                document.getElementById('rowB').className = '';
+                
+                document.getElementById('recommendationText').textContent = 'Enter your test data to see personalized recommendations.';
+            }
+
+            function init() {
+                // Input listeners
+                document.getElementById('visitorsA').addEventListener('input', calculate);
+                document.getElementById('conversionsA').addEventListener('input', calculate);
+                document.getElementById('visitorsB').addEventListener('input', calculate);
+                document.getElementById('conversionsB').addEventListener('input', calculate);
+
+                // Confidence level buttons
+                document.querySelectorAll('.confidence-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.confidence-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        confidenceLevel = parseInt(e.target.dataset.confidence);
+                        calculate();
+                    });
+                });
+
+                // Initial calculation
+                calculate();
+
+                // Track usage
+                const events = JSON.parse(localStorage.getItem('userEvents') || '[]');
+                events.push({
+                    event: 'tool_used',
+                    data: { tool: 'ab-testing-calculator' },
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('userEvents', JSON.stringify(events));
+            }
+
+            // Initialize on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Progress - Axtra</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/marketplace.css">
+    <link rel="stylesheet" href="../css/account.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><img src="../assets/LOGO 3.png" alt="Axtra"></a></div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="../index.html">Services</a></li>
+                <li><a href="../browse.html">Browse</a></li>
+                <li><a href="../tools.html">Tools</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Account</h3>
+                        <ul class="sidebar-nav">
+                            <li>
+                                <a href="dashboard.html">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="my-library.html">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h10a2 2 0 012 2v12l-7-4-7 4V5a2 2 0 012-2z"/></svg>
+                                    My Library
+                                </a>
+                            </li>
+                            <li>
+                                <a href="collections.html">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                                    Collections
+                                </a>
+                            </li>
+                            <li>
+                                <a href="progress.html" class="active">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    Progress
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Settings</h3>
+                        <ul class="sidebar-nav">
+                            <li>
+                                <a href="profile.html">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M5.63 5.63l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.63 18.37l4.24-4.24m4.24-4.24l4.24-4.24"/></svg>
+                                    Profile Settings
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../browse.html">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    Browse All Modules
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <div class="dashboard-main">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Learning Progress</h1>
+                            <p>Track your learning journey across all services and modules</p>
+                        </div>
+                    </div>
+
+                    <!-- Overall Progress Summary -->
+                    <div style="background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-bottom: 32px;">
+                        <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; color: var(--text-primary);">Overall Progress</h2>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 32px;">
+                            <div>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Modules Completed</div>
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--text-primary);"><span id="completedCount">0</span> / 33</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">In Progress</div>
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--text-primary);" id="inProgressCount">0</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Total Time</div>
+                                <div style="font-size: 2rem; font-weight: 600; color: var(--text-primary);" id="totalTime">0h</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-size: 14px; font-weight: 500; color: var(--text-primary);">Overall Completion</span>
+                                <span style="font-size: 14px; font-weight: 600; color: var(--text-primary);"><span id="overallPercentage">0</span>%</span>
+                            </div>
+                            <div style="height: 12px; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);">
+                                <div id="overallProgressBar" style="height: 100%; background: var(--primary); width: 0%; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress by Service -->
+                    <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 20px; color: var(--text-primary);">Progress by Service</h2>
+                    
+                    <div id="serviceProgressList" style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Service progress items will be inserted here -->
+                    </div>
+
+                    <!-- Learning Timeline -->
+                    <h2 style="font-size: 18px; font-weight: 600; margin: 40px 0 20px; color: var(--text-primary);">Learning Timeline</h2>
+                    
+                    <div id="learningTimeline" style="background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px;">
+                        <div class="library-empty" style="padding: 40px 20px;">
+                            <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom: 16px; color: var(--text-muted);">
+                                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                            </svg>
+                            <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--text-primary);">No learning history yet</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 20px;">Start exploring modules to build your timeline</p>
+                            <a href="../browse.html" class="btn-product-primary" style="display: inline-block; text-decoration: none;">Browse Modules</a>
+                        </div>
+                    </div>
+
+                    <!-- Completion Badges -->
+                    <h2 style="font-size: 18px; font-weight: 600; margin: 40px 0 20px; color: var(--text-primary);">Achievement Milestones</h2>
+                    
+                    <div id="achievementsList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <!-- Achievement badges will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/marketplace.js"></script>
+    <script src="../js/auth.js"></script>    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="nav-logo" style="margin-bottom: 16px;">
+                        <a href="../index.html">
+                            <img src="../assets/LOGO 1.png" alt="Axtra">
+                        </a>
+                    </div>
+                    <p>Professional digital marketing and design learning platform. Access free courses, tools, and resources to grow your skills.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="../services/digital-marketing-funnel.html">Services</a></li>
+                        <li><a href="../browse.html">Browse Modules</a></li>
+                        <li><a href="../tools.html">Free Tools</a></li>
+                        <li><a href="../account/my-library.html">My Library</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul class="footer-links">
+                        <li><a href="../account/login.html">Sign In</a></li>
+                        <li><a href="../account/register.html">Create Account</a></li>
+                        <li><a href="../account/progress.html">My Progress</a></li>
+                        <li><a href="../account/profile.html">Profile</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Axtra. All resources are free to access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/progress.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing ROI Calculator - Free Tool - Axtra</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .tool-page {
+            padding: 60px 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tool-header p {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .channel-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .channel-tab {
+            padding: 12px 24px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            background: var(--color-background);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .channel-tab:hover {
+            border-color: var(--color-border-dark);
+            background: var(--color-surface);
+        }
+
+        .channel-tab.active {
+            background: var(--color-text-primary);
+            color: var(--color-background);
+            border-color: var(--color-text-primary);
+        }
+
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .tool-panel {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .tool-panel h2 {
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .form-hint {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .result-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .result-card.highlight {
+            background: var(--color-accent-bg);
+            border-color: var(--color-accent);
+        }
+
+        .result-card.negative {
+            background: #fff5f5;
+            border-color: #fee;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .result-value.positive {
+            color: var(--color-success);
+        }
+
+        .result-value.negative {
+            color: #d63031;
+        }
+
+        .result-subtext {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        .metric-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .chart-container {
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--color-surface);
+            border-radius: var(--radius);
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .chart-label {
+            width: 120px;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .chart-bar-fill {
+            flex: 1;
+            height: 32px;
+            background: var(--color-accent-bg);
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bar-progress {
+            height: 100%;
+            background: var(--color-accent);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+        }
+
+        .chart-bar-value {
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .recommendation-box {
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-accent);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 24px;
+        }
+
+        .recommendation-box h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .recommendation-box li {
+            padding: 8px 0;
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .recommendation-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-top: 24px;
+        }
+
+        .info-box h3 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .tool-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><img src="../assets/LOGO 3.png" alt="Axtra"></a></div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="../index.html">Services</a></li>
+                <li><a href="../browse.html">Browse</a></li>
+                <li><a href="../tools.html">Tools</a></li>
+                <li><a href="../account/my-library.html">Library</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <!-- Header -->
+        <div class="tool-header">
+            <h1>Marketing ROI Calculator</h1>
+            <p>
+                Calculate your return on investment for Facebook Ads, Google Ads, and other marketing channels. 
+                Make data-driven decisions and optimize your marketing spend.
+            </p>
+        </div>
+
+        <!-- Channel Tabs -->
+        <div class="channel-tabs">
+            <button class="channel-tab active" data-channel="facebook">Facebook Ads</button>
+            <button class="channel-tab" data-channel="google">Google Ads</button>
+            <button class="channel-tab" data-channel="tiktok">TikTok Ads</button>
+            <button class="channel-tab" data-channel="email">Email Marketing</button>
+        </div>
+
+        <!-- Calculator Layout -->
+        <div class="tool-layout">
+            <!-- Input Panel -->
+            <div class="tool-panel">
+                <h2>Campaign Metrics</h2>
+
+                <div class="form-group">
+                    <label class="form-label" for="adSpend">Ad Spend (RM)</label>
+                    <input type="number" id="adSpend" class="form-input" value="5000" min="0" step="0.01">
+                    <div class="form-hint">Total amount spent on ads</div>
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label class="form-label" for="clicks">Clicks</label>
+                        <input type="number" id="clicks" class="form-input" value="2500" min="0" step="1">
+                        <div class="form-hint">Total clicks received</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="conversions">Conversions</label>
+                        <input type="number" id="conversions" class="form-input" value="125" min="0" step="1">
+                        <div class="form-hint">Sales or leads generated</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label class="form-label" for="averageOrderValue">Avg Order Value (RM)</label>
+                        <input type="number" id="averageOrderValue" class="form-input" value="250" min="0" step="0.01">
+                        <div class="form-hint">Average sale amount</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="profitMargin">Profit Margin (%)</label>
+                        <input type="number" id="profitMargin" class="form-input" value="40" min="0" max="100" step="0.1">
+                        <div class="form-hint">Your profit percentage</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="additionalCosts">Additional Costs (RM)</label>
+                    <input type="number" id="additionalCosts" class="form-input" value="500" min="0" step="0.01">
+                    <div class="form-hint">Agency fees, tools, etc.</div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 Pro Tip</h3>
+                    <p>Include all costs (ad spend, tools, agency fees) for accurate ROI calculation.</p>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="tool-panel">
+                <h2>ROI Analysis</h2>
+
+                <div class="results-grid">
+                    <div class="result-card highlight">
+                        <div class="result-label">Return on Investment (ROI)</div>
+                        <div class="result-value" id="roi">0%</div>
+                        <div class="result-subtext">Profit vs total investment</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Return on Ad Spend (ROAS)</div>
+                        <div class="result-value" id="roas">0x</div>
+                        <div class="result-subtext">Revenue per ad dollar spent</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Total Revenue</div>
+                        <div class="result-value" id="totalRevenue">RM 0</div>
+                        <div class="result-subtext">From conversions</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Net Profit</div>
+                        <div class="result-value" id="netProfit">RM 0</div>
+                        <div class="result-subtext">After all costs</div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div style="margin-top: 32px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 16px;">Performance Metrics</h3>
+                    <div>
+                        <div class="metric-row">
+                            <span class="metric-label">Cost Per Click (CPC)</span>
+                            <span class="metric-value" id="cpc">RM 0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Conversion Rate</span>
+                            <span class="metric-value" id="conversionRate">0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Cost Per Acquisition (CPA)</span>
+                            <span class="metric-value" id="cpa">RM 0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Break-even ROAS</span>
+                            <span class="metric-value" id="breakEvenRoas">0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Breakdown -->
+                <div class="chart-container">
+                    <h3 style="font-size: 1rem; margin-bottom: 16px;">Revenue Breakdown</h3>
+                    <div class="chart-bar">
+                        <div class="chart-label">Total Revenue</div>
+                        <div class="chart-bar-fill">
+                            <div class="chart-bar-progress" id="revenueBar" style="width: 0%">
+                                <span class="chart-bar-value" id="revenueBarValue">RM 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">Total Costs</div>
+                        <div class="chart-bar-fill">
+                            <div class="chart-bar-progress" id="costsBar" style="width: 0%; background: #636e72;">
+                                <span class="chart-bar-value" id="costsBarValue">RM 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">Net Profit</div>
+                        <div class="chart-bar-fill">
+                            <div class="chart-bar-progress" id="profitBar" style="width: 0%; background: #00b894;">
+                                <span class="chart-bar-value" id="profitBarValue">RM 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendation-box" id="recommendations">
+                    <h3>📊 Recommendations</h3>
+                    <ul id="recommendationList">
+                        <li>Enter your campaign data to see personalized recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center;">
+            <a href="../tools.html" class="btn btn-secondary">← Back to All Tools</a>
+        </div>
+    </main>
+
+    <script>
+        // Marketing ROI Calculator Logic
+        (function() {
+            'use strict';
+
+            let currentChannel = 'facebook';
+
+            const channelBenchmarks = {
+                facebook: { avgCPC: 1.50, avgConversionRate: 5, goodROAS: 4 },
+                google: { avgCPC: 2.00, avgConversionRate: 4, goodROAS: 5 },
+                tiktok: { avgCPC: 1.00, avgConversionRate: 3, goodROAS: 3.5 },
+                email: { avgCPC: 0.10, avgConversionRate: 10, goodROAS: 8 }
+            };
+
+            function calculate() {
+                const adSpend = parseFloat(document.getElementById('adSpend').value) || 0;
+                const clicks = parseInt(document.getElementById('clicks').value) || 0;
+                const conversions = parseInt(document.getElementById('conversions').value) || 0;
+                const aov = parseFloat(document.getElementById('averageOrderValue').value) || 0;
+                const profitMargin = parseFloat(document.getElementById('profitMargin').value) || 0;
+                const additionalCosts = parseFloat(document.getElementById('additionalCosts').value) || 0;
+
+                // Calculate metrics
+                const totalRevenue = conversions * aov;
+                const totalCosts = adSpend + additionalCosts;
+                const grossProfit = totalRevenue * (profitMargin / 100);
+                const netProfit = grossProfit - totalCosts;
+                const roi = totalCosts > 0 ? ((netProfit / totalCosts) * 100) : 0;
+                const roas = adSpend > 0 ? (totalRevenue / adSpend) : 0;
+                const cpc = clicks > 0 ? (adSpend / clicks) : 0;
+                const conversionRate = clicks > 0 ? ((conversions / clicks) * 100) : 0;
+                const cpa = conversions > 0 ? (adSpend / conversions) : 0;
+                const breakEvenRoas = profitMargin > 0 ? (100 / profitMargin) : 0;
+
+                // Update ROI display
+                const roiElement = document.getElementById('roi');
+                roiElement.textContent = roi.toFixed(2) + '%';
+                roiElement.className = 'result-value ' + (roi > 0 ? 'positive' : 'negative');
+
+                // Update ROAS display
+                document.getElementById('roas').textContent = roas.toFixed(2) + 'x';
+
+                // Update revenue and profit
+                document.getElementById('totalRevenue').textContent = formatCurrency(totalRevenue);
+                
+                const netProfitElement = document.getElementById('netProfit');
+                netProfitElement.textContent = formatCurrency(netProfit);
+                netProfitElement.className = 'result-value ' + (netProfit > 0 ? 'positive' : 'negative');
+
+                // Update performance metrics
+                document.getElementById('cpc').textContent = formatCurrency(cpc);
+                document.getElementById('conversionRate').textContent = conversionRate.toFixed(2) + '%';
+                document.getElementById('cpa').textContent = formatCurrency(cpa);
+                document.getElementById('breakEvenRoas').textContent = breakEvenRoas.toFixed(2) + 'x';
+
+                // Update visual breakdown
+                const maxValue = Math.max(totalRevenue, totalCosts, Math.abs(netProfit));
+                
+                const revenueBar = document.getElementById('revenueBar');
+                const revenuePercent = maxValue > 0 ? (totalRevenue / maxValue) * 100 : 0;
+                revenueBar.style.width = revenuePercent + '%';
+                document.getElementById('revenueBarValue').textContent = formatCurrency(totalRevenue);
+
+                const costsBar = document.getElementById('costsBar');
+                const costsPercent = maxValue > 0 ? (totalCosts / maxValue) * 100 : 0;
+                costsBar.style.width = costsPercent + '%';
+                document.getElementById('costsBarValue').textContent = formatCurrency(totalCosts);
+
+                const profitBar = document.getElementById('profitBar');
+                const profitPercent = maxValue > 0 ? (Math.abs(netProfit) / maxValue) * 100 : 0;
+                profitBar.style.width = profitPercent + '%';
+                profitBar.style.background = netProfit > 0 ? '#00b894' : '#d63031';
+                document.getElementById('profitBarValue').textContent = formatCurrency(netProfit);
+
+                // Generate recommendations
+                generateRecommendations(roi, roas, cpc, conversionRate, cpa);
+            }
+
+            function generateRecommendations(roi, roas, cpc, conversionRate, cpa) {
+                const recommendations = [];
+                const benchmark = channelBenchmarks[currentChannel];
+
+                if (roi < 0) {
+                    recommendations.push('Campaign is losing money. Consider pausing and optimizing before continuing.');
+                } else if (roi > 100) {
+                    recommendations.push('Excellent ROI! Consider scaling your budget to maximize profits.');
+                }
+
+                if (roas < benchmark.goodROAS) {
+                    recommendations.push(`Your ROAS (${roas.toFixed(2)}x) is below the recommended ${benchmark.goodROAS}x for ${currentChannel}. Focus on improving targeting or ad creative.`);
+                } else {
+                    recommendations.push(`Strong ROAS performance! Your ads are generating good returns.`);
+                }
+
+                if (cpc > benchmark.avgCPC) {
+                    recommendations.push(`Your CPC (RM ${cpc.toFixed(2)}) is higher than average (RM ${benchmark.avgCPC}). Try improving your Quality Score or targeting.`);
+                }
+
+                if (conversionRate < benchmark.avgConversionRate) {
+                    recommendations.push(`Conversion rate (${conversionRate.toFixed(2)}%) is below ${benchmark.avgConversionRate}% benchmark. Optimize your landing page and checkout process.`);
+                } else {
+                    recommendations.push(`Good conversion rate! Your landing page is performing well.`);
+                }
+
+                if (recommendations.length === 0) {
+                    recommendations.push('Campaign looks healthy. Keep monitoring and testing for improvements.');
+                }
+
+                const list = document.getElementById('recommendationList');
+                list.innerHTML = recommendations.map(rec => `<li>${rec}</li>`).join('');
+            }
+
+            function formatCurrency(amount) {
+                return 'RM ' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+
+            function init() {
+                // Input listeners
+                document.getElementById('adSpend').addEventListener('input', calculate);
+                document.getElementById('clicks').addEventListener('input', calculate);
+                document.getElementById('conversions').addEventListener('input', calculate);
+                document.getElementById('averageOrderValue').addEventListener('input', calculate);
+                document.getElementById('profitMargin').addEventListener('input', calculate);
+                document.getElementById('additionalCosts').addEventListener('input', calculate);
+
+                // Channel tabs
+                document.querySelectorAll('.channel-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        document.querySelectorAll('.channel-tab').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        currentChannel = e.target.dataset.channel;
+                        calculate();
+                    });
+                });
+
+                // Initial calculation
+                calculate();
+
+                // Track usage
+                const events = JSON.parse(localStorage.getItem('userEvents') || '[]');
+                events.push({
+                    event: 'tool_used',
+                    data: { tool: 'roi-calculator' },
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('userEvents', JSON.stringify(events));
+            }
+
+            // Initialize on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
+
+

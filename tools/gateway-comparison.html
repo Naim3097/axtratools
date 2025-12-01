@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway Comparison - Free Tool - Axtra</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        .tool-page {
+            padding: 60px 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tool-header p {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            background: var(--color-background);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--color-border-dark);
+            background: var(--color-surface);
+        }
+
+        .filter-chip.active {
+            background: var(--color-text-primary);
+            color: var(--color-background);
+            border-color: var(--color-text-primary);
+        }
+
+        .comparison-table-container {
+            overflow-x: auto;
+            margin-bottom: 48px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .comparison-table thead th {
+            background: var(--color-surface);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .comparison-table thead th:first-child {
+            background: var(--color-background);
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            width: 200px;
+        }
+
+        .gateway-header {
+            text-align: center;
+        }
+
+        .gateway-logo {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .gateway-tagline {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            font-weight: 400;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tbody th {
+            font-weight: 500;
+            background: var(--color-surface);
+        }
+
+        .comparison-table td {
+            text-align: center;
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+
+        .icon-check {
+            color: var(--color-success);
+        }
+
+        .icon-cross {
+            color: var(--color-text-muted);
+        }
+
+        .icon-partial {
+            color: var(--color-warning);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-best {
+            background: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .badge-popular {
+            background: var(--color-accent-bg);
+            color: var(--color-accent);
+        }
+
+        .badge-budget {
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+        }
+
+        .fee-text {
+            font-weight: 600;
+        }
+
+        .fee-subtext {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .rating {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rating-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-border-dark);
+        }
+
+        .rating-dot.filled {
+            background: var(--color-text-primary);
+        }
+
+        .cta-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .cta-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .info-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .info-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card li strong {
+            color: var(--color-text-primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+                font-size: 0.875rem;
+            }
+
+            .gateway-logo {
+                font-size: 1rem;
+            }
+
+            .gateway-tagline {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../index.html"><img src="../assets/LOGO 3.png" alt="Axtra"></a></div>
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="../index.html">Services</a></li>
+                <li><a href="../browse.html">Browse</a></li>
+                <li><a href="../tools.html">Tools</a></li>
+                <li><a href="../account/my-library.html">Library</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <!-- Header -->
+        <div class="tool-header">
+            <h1>Payment Gateway Comparison</h1>
+            <p>
+                Compare the top payment gateways in Malaysia. Find the best fit for your business based on fees, features, and integration complexity.
+            </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-chip active" data-filter="all">All Features</button>
+            <button class="filter-chip" data-filter="fees">Fees & Pricing</button>
+            <button class="filter-chip" data-filter="features">Features</button>
+            <button class="filter-chip" data-filter="technical">Technical</button>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-table-container">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Features</th>
+                        <th>
+                            <div class="gateway-header">
+                                <div class="gateway-logo">iPay88</div>
+                                <div class="gateway-tagline">Market Leader</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-popular">Popular</span>
+                                </div>
+                            </div>
+                        </th>
+                        <th>
+                            <div class="gateway-header">
+                                <div class="gateway-logo">Revenue Monster</div>
+                                <div class="gateway-tagline">Best Value</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-best">Best Fees</span>
+                                </div>
+                            </div>
+                        </th>
+                        <th>
+                            <div class="gateway-header">
+                                <div class="gateway-logo">SenangPay</div>
+                                <div class="gateway-tagline">Simple Setup</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-budget">Easy</span>
+                                </div>
+                            </div>
+                        </th>
+                        <th>
+                            <div class="gateway-header">
+                                <div class="gateway-logo">Stripe</div>
+                                <div class="gateway-tagline">Global Leader</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-popular">Developer Friendly</span>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fees & Pricing -->
+                    <tr class="section-row" data-category="fees">
+                        <th colspan="5" style="text-align: left; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary);">Fees & Pricing</th>
+                    </tr>
+                    <tr data-category="fees">
+                        <th>Transaction Fee</th>
+                        <td>
+                            <span class="fee-text">2.8%</span>
+                            <span class="fee-subtext">+ RM 0.50</span>
+                        </td>
+                        <td>
+                            <span class="fee-text">2.5%</span>
+                            <span class="fee-subtext">+ RM 0.30</span>
+                        </td>
+                        <td>
+                            <span class="fee-text">2.9%</span>
+                            <span class="fee-subtext">No fixed fee</span>
+                        </td>
+                        <td>
+                            <span class="fee-text">3.2%</span>
+                            <span class="fee-subtext">+ RM 1.50</span>
+                        </td>
+                    </tr>
+                    <tr data-category="fees">
+                        <th>Setup Fee</th>
+                        <td>RM 500</td>
+                        <td>RM 0</td>
+                        <td>RM 0</td>
+                        <td>RM 0</td>
+                    </tr>
+                    <tr data-category="fees">
+                        <th>Monthly Fee</th>
+                        <td>RM 100</td>
+                        <td>RM 0</td>
+                        <td>RM 0</td>
+                        <td>RM 0</td>
+                    </tr>
+                    <tr data-category="fees">
+                        <th>Chargeback Fee</th>
+                        <td>RM 50</td>
+                        <td>RM 40</td>
+                        <td>RM 50</td>
+                        <td>RM 60</td>
+                    </tr>
+
+                    <!-- Features -->
+                    <tr class="section-row" data-category="features">
+                        <th colspan="5" style="text-align: left; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary);">Payment Methods</th>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Credit/Debit Cards</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>FPX Online Banking</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>E-Wallets (TNG, Boost, GrabPay)</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-partial">~</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Buy Now Pay Later (Atome, Grab PayLater)</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>International Cards</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+
+                    <!-- Technical -->
+                    <tr class="section-row" data-category="technical">
+                        <th colspan="5" style="text-align: left; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary);">Technical & Integration</th>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>Integration Difficulty</th>
+                        <td>
+                            <div class="rating">
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot filled"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                                <span class="rating-dot"></span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>API Documentation</th>
+                        <td>Good</td>
+                        <td>Excellent</td>
+                        <td>Basic</td>
+                        <td>Excellent</td>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>Plugins (WooCommerce, Shopify)</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>Custom Integration</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>Webhook Support</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-partial">~</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="technical">
+                        <th>Test Environment</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+
+                    <!-- Business Features -->
+                    <tr class="section-row" data-category="features">
+                        <th colspan="5" style="text-align: left; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary);">Business Features</th>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Settlement Time</th>
+                        <td>T+3</td>
+                        <td>T+1</td>
+                        <td>T+3</td>
+                        <td>T+7</td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Recurring Billing</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Multi-Currency</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-cross">✗</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Fraud Detection</th>
+                        <td>Basic</td>
+                        <td>Advanced</td>
+                        <td>Basic</td>
+                        <td>Advanced</td>
+                    </tr>
+                    <tr data-category="features">
+                        <th>Dashboard Analytics</th>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                        <td><span class="feature-icon icon-check">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>💡 Best For Small Business</h3>
+                <ul>
+                    <li>
+                        <strong>Revenue Monster</strong>
+                        No setup fees, lowest transaction costs, excellent for startups and small businesses.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🏆 Best For Established Business</h3>
+                <ul>
+                    <li>
+                        <strong>iPay88</strong>
+                        Most payment methods, established brand, great for businesses needing all Malaysian payment options.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🚀 Best For International</h3>
+                <ul>
+                    <li>
+                        <strong>Stripe</strong>
+                        Best developer experience, global reach, ideal for SaaS and international businesses.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>⚡ Easiest Setup</h3>
+                <ul>
+                    <li>
+                        <strong>SenangPay</strong>
+                        Simplest integration, no fixed fees per transaction, great for beginners.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Need Help Choosing?</h2>
+            <p>Use our Fee Calculator to compare actual costs based on your business volume</p>
+            <a href="fee-calculator.html" class="btn btn-primary">Open Fee Calculator</a>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center;">
+            <a href="../tools.html" class="btn btn-secondary">← Back to All Tools</a>
+        </div>
+    </main>
+
+    <script>
+        // Gateway Comparison Filter Logic
+        (function() {
+            'use strict';
+
+            function init() {
+                const filterChips = document.querySelectorAll('.filter-chip');
+                const tableRows = document.querySelectorAll('.comparison-table tbody tr');
+
+                filterChips.forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        // Update active state
+                        filterChips.forEach(c => c.classList.remove('active'));
+                        chip.classList.add('active');
+
+                        const filter = chip.dataset.filter;
+
+                        // Show/hide rows based on filter
+                        tableRows.forEach(row => {
+                            const category = row.dataset.category;
+                            
+                            if (filter === 'all') {
+                                row.style.display = '';
+                            } else if (category === filter || row.classList.contains('section-row')) {
+                                // Show matching rows and their section headers
+                                if (row.classList.contains('section-row')) {
+                                    row.style.display = category === filter ? '' : 'none';
+                                } else {
+                                    row.style.display = category === filter ? '' : 'none';
+                                }
+                            } else {
+                                row.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+
+                // Track usage
+                const events = JSON.parse(localStorage.getItem('userEvents') || '[]');
+                events.push({
+                    event: 'tool_used',
+                    data: { tool: 'gateway-comparison' },
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('userEvents', JSON.stringify(events));
+            }
+
+            // Initialize on DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button System - Axtra Design Documentation</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        body {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 24px;
+            background: var(--color-surface);
+            border-radius: var(--radius);
+        }
+        .button-example {
+            margin-bottom: 32px;
+        }
+        .button-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+        }
+        .code-block {
+            background: var(--color-gray-900);
+            color: var(--color-gray-100);
+            padding: 16px;
+            border-radius: var(--radius);
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header style="margin-bottom: 48px;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Button System</h1>
+        <p style="font-size: 1.125rem; color: var(--color-text-secondary);">
+            Comprehensive button styles for the digital marketing platform
+        </p>
+    </header>
+
+    <!-- Primary Buttons -->
+    <section class="section">
+        <h2 class="section-title">Primary Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-primary</div>
+            <div class="button-group">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-primary btn-sm">Small Primary</button>
+                <button class="btn btn-primary btn-lg">Large Primary</button>
+                <button class="btn btn-primary" disabled>Disabled</button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-primary"&gt;Primary Button&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Secondary Buttons -->
+    <section class="section">
+        <h2 class="section-title">Secondary Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-secondary</div>
+            <div class="button-group">
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-secondary btn-sm">Small Secondary</button>
+                <button class="btn btn-secondary btn-lg">Large Secondary</button>
+                <button class="btn btn-secondary" disabled>Disabled</button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-secondary"&gt;Secondary Button&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Ghost Buttons -->
+    <section class="section">
+        <h2 class="section-title">Ghost / Tertiary Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-ghost</div>
+            <div class="button-group">
+                <button class="btn btn-ghost">Ghost Button</button>
+                <button class="btn btn-ghost btn-sm">Small Ghost</button>
+                <button class="btn btn-ghost btn-lg">Large Ghost</button>
+                <button class="btn btn-ghost" disabled>Disabled</button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-ghost"&gt;Ghost Button&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Accent Buttons -->
+    <section class="section">
+        <h2 class="section-title">Accent Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-accent</div>
+            <div class="button-group">
+                <button class="btn btn-accent">Accent Button</button>
+                <button class="btn btn-accent btn-sm">Small Accent</button>
+                <button class="btn btn-accent btn-lg">Large Accent</button>
+                <button class="btn btn-accent" disabled>Disabled</button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-accent"&gt;Accent Button&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Icon Buttons -->
+    <section class="section">
+        <h2 class="section-title">Icon Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-icon</div>
+            <div class="button-group">
+                <button class="btn btn-icon btn-secondary">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-search"></use></svg>
+                </button>
+                <button class="btn btn-icon btn-icon-sm btn-secondary">
+                    <svg class="icon icon-xs"><use href="assets/icons.svg#icon-heart"></use></svg>
+                </button>
+                <button class="btn btn-icon btn-icon-lg btn-primary">
+                    <svg class="icon icon-md"><use href="assets/icons.svg#icon-plus"></use></svg>
+                </button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-icon btn-secondary"&gt;
+  &lt;svg class="icon"&gt;&lt;use href="assets/icons.svg#icon-search"&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Buttons with Icons -->
+    <section class="section">
+        <h2 class="section-title">Buttons with Icons</h2>
+        <div class="button-example">
+            <div class="button-label">Icons + Text</div>
+            <div class="button-group">
+                <button class="btn btn-primary">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-download"></use></svg>
+                    Download
+                </button>
+                <button class="btn btn-secondary">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-bookmark"></use></svg>
+                    Save to Library
+                </button>
+                <button class="btn btn-ghost">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-share"></use></svg>
+                    Share
+                </button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-primary"&gt;
+  &lt;svg class="icon icon-sm"&gt;&lt;use href="assets/icons.svg#icon-download"&gt;&lt;/use&gt;&lt;/svg&gt;
+  Download
+&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Special Purpose Buttons -->
+    <section class="section">
+        <h2 class="section-title">Special Purpose Buttons</h2>
+        
+        <div class="button-example">
+            <div class="button-label">.save-btn</div>
+            <div class="button-group">
+                <button class="save-btn">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-bookmark-outline"></use></svg>
+                    Save
+                </button>
+                <button class="save-btn saved">
+                    <svg class="icon icon-sm"><use href="assets/icons.svg#icon-bookmark"></use></svg>
+                    Saved
+                </button>
+            </div>
+            <div class="code-block">&lt;button class="save-btn"&gt;Save&lt;/button&gt;
+&lt;button class="save-btn saved"&gt;Saved&lt;/button&gt;</div>
+        </div>
+
+        <div class="button-example">
+            <div class="button-label">.search-btn</div>
+            <div class="button-group">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="code-block">&lt;button class="search-btn"&gt;Search&lt;/button&gt;</div>
+        </div>
+
+        <div class="button-example">
+            <div class="button-label">.btn-clear</div>
+            <div class="button-group">
+                <button class="btn-clear">Clear Filters</button>
+            </div>
+            <div class="code-block">&lt;button class="btn-clear"&gt;Clear Filters&lt;/button&gt;</div>
+        </div>
+
+        <div class="button-example">
+            <div class="button-label">.btn-link</div>
+            <div class="button-group" style="background: white;">
+                <button class="btn-link">Link Button</button>
+            </div>
+            <div class="code-block">&lt;button class="btn-link"&gt;Link Button&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- Button Groups -->
+    <section class="section">
+        <h2 class="section-title">Button Groups</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-group</div>
+            <div class="button-group">
+                <div class="btn-group">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+            <div class="code-block">&lt;div class="btn-group"&gt;
+  &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt;
+  &lt;button class="btn btn-primary"&gt;Save Changes&lt;/button&gt;
+&lt;/div&gt;</div>
+        </div>
+    </section>
+
+    <!-- Full Width Buttons -->
+    <section class="section">
+        <h2 class="section-title">Full Width Buttons</h2>
+        <div class="button-example">
+            <div class="button-label">.btn-full</div>
+            <div style="max-width: 400px;">
+                <button class="btn btn-primary btn-full" style="margin-bottom: 12px;">Full Width Primary</button>
+                <button class="btn btn-secondary btn-full">Full Width Secondary</button>
+            </div>
+            <div class="code-block">&lt;button class="btn btn-primary btn-full"&gt;Full Width Primary&lt;/button&gt;</div>
+        </div>
+    </section>
+
+    <!-- As Links -->
+    <section class="section">
+        <h2 class="section-title">Button Styles on Links</h2>
+        <div class="button-example">
+            <div class="button-label">&lt;a&gt; with button classes</div>
+            <div class="button-group">
+                <a href="#" class="btn btn-primary">Link as Primary Button</a>
+                <a href="#" class="btn btn-secondary">Link as Secondary Button</a>
+                <a href="#" class="btn btn-ghost">Link as Ghost Button</a>
+            </div>
+            <div class="code-block">&lt;a href="#" class="btn btn-primary"&gt;Link as Primary Button&lt;/a&gt;</div>
+        </div>
+    </section>
+
+    <!-- Usage Examples -->
+    <section class="section">
+        <h2 class="section-title">Common Usage Patterns</h2>
+        
+        <div class="grid-2">
+            <div class="button-example">
+                <div class="button-label">Module Card Actions</div>
+                <div style="padding: 20px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius);">
+                    <h4 style="margin-bottom: 8px;">SEO Fundamentals</h4>
+                    <p style="font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 16px;">Master search engine optimization basics</p>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="save-btn">
+                            <svg class="icon icon-sm"><use href="assets/icons.svg#icon-bookmark-outline"></use></svg>
+                            Save
+                        </button>
+                        <a href="#" class="btn btn-secondary" style="flex: 1;">View Module</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-example">
+                <div class="button-label">Form Actions</div>
+                <div style="padding: 20px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius);">
+                    <input type="text" placeholder="Email address" style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 12px;">
+                    <div class="btn-group" style="width: 100%; justify-content: flex-end;">
+                        <button class="btn btn-ghost">Cancel</button>
+                        <button class="btn btn-primary">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Variations -->
+    <section class="section">
+        <h2 class="section-title">Interactive States</h2>
+        <div style="padding: 24px; background: var(--color-surface); border-radius: var(--radius);">
+            <p style="margin-bottom: 16px; color: var(--color-text-secondary);">Hover over buttons to see interactive states</p>
+            <div class="button-group" style="background: white;">
+                <button class="btn btn-primary">Hover Me</button>
+                <button class="btn btn-secondary">Hover Me</button>
+                <button class="btn btn-ghost">Hover Me</button>
+                <button class="btn btn-accent">Hover Me</button>
+            </div>
+        </div>
+    </section>
+
+    <footer style="margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--color-border); text-align: center; color: var(--color-text-secondary);">
+        <p>Axtra Design System</p>
+    </footer>
+</body>
+</html>
